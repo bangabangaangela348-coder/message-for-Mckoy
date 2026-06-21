@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Monthsary! ❤️</title>
+    <style>
+        :root {
+            --primary-color: #ff7597;
+            --secondary-color: #fca3b7;
+            --bg-color: #fdf0f0;
+            --envelope-color: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Container holding the envelope and card */
+        .container {
+            position: relative;
+            width: 450px;
+            height: 300px;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        /* The Envelope Base */
+        .envelope {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: var(--envelope-color);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            z-index: 2;
+        }
+
+        /* Envelope Flap (The triangle top) */
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 225px solid transparent;
+            border-right: 225px solid transparent;
+            border-top: 150px solid var(--secondary-color);
+            transform-origin: top;
+            transition: transform 0.4s ease, z-index 0.2s;
+            z-index: 4;
+        }
+
+        /* Inside pockets of the envelope for realism */
+        .envelope::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 225px solid #f9ecee;
+            border-right: 225px solid transparent;
+            border-bottom: 150px solid #f9ecee;
+            border-radius: 0 0 0 10px;
+            z-index: 3;
+        }
+
+        .envelope::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-left: transparent;
+            border-right: 225px solid #f9ecee;
+            border-bottom: 150px solid #f9ecee;
+            border-radius: 0 0 10px 0;
+            z-index: 3;
+        }
+
+        /* "Click Me" Heart Badge */
+        .heart-badge {
+            position: absolute;
+            top: 135px;
+            left: calc(50% - 20px);
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            transform: rotate(45deg);
+            z-index: 5;
+            transition: transform 0.3s, opacity 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        .heart-badge::before, .heart-badge::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+        }
+        .heart-badge::before { top: -20px; left: 0; }
+        .heart-badge::after { left: -20px; top: 0; }
+
+        /* The Flat Message Box inside */
+        .letter-card {
+            position: absolute;
+            top: 10px;
+            left: 25px;
+            width: 400px;
+            height: 280px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1;
+            border: 1px solid #f0f0f0;
+        }
+
+        /* Photo Frame */
+        .photo-container {
+            width: 120px;
+            height: 120px;
+            border-radius: 12px; /* Smooth rounded corners for a flat box look */
+            overflow: hidden;
+            border: 3px solid var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Text Message Styling */
+        .message {
+            text-align: center;
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .message h2 {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        /* ANIMATION STATES (When Open) */
+        .container.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1; /* drops behind so card can slide up */
+        }
+
+        .container.open .heart-badge {
+            transform: scale(0) rotate(45deg);
+            opacity: 0;
+        }
+
+        .container.open .letter-card {
+            /* Slides the card straight up out of the box */
+            transform: translateY(-160px);
+            z-index: 4; 
+            height: 350px; /* Expands slightly when open for more text space */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="envelopeContainer">
+        <!-- The Top Flap -->
+        <div class="flap"></div>
+        
+        <!-- The Heart Lock -->
+        <div class="heart-badge"></div>
+        
+        <!-- The Envelope Box itself -->
+        <div class="envelope"></div>
+        
+        <!-- The Flat Card inside -->
+        <div class="letter-card">
+            
+            <!-- PHOTO PLACEHOLDER: Replace 'couple.jpg' with your photo file name or web link later -->
+            <div class="photo-container">
+                <img src="couple.jpg" alt="Our Picture" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=500&auto=format&fit=crop&q=60'">
+            </div>
+            
+            <div class="message">
+                <h2>Happy Monthsary, My Love!</h2>
+                <p>Thank you so much for staying by my side, through everything. Having you in my life makes every single day brighter. I'm so grateful for your love, your patience, and every memory we make together.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const envelope = document.getElementById('envelopeContainer');
+        
+        // Toggle open/close classes when clicked
+        envelope.addEventListener('click', () => {
+            envelope.classList.toggle('open');
+        });
+    </script>
+
+</body>
+</html>
