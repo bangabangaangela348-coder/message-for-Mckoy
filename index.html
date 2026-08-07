@@ -3,13 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Monthsary! ❤️</title>
+    <title>The Love That I Deserve ❤️</title>
     <style>
         :root {
-            --primary-color: #ff7597;
-            --secondary-color: #fca3b7;
-            --bg-color: #fdf0f0;
-            --envelope-color: #ffffff;
+            --forest-dark: #071912;
+            --emerald-glow: #10b981;
+            --pink-accent: #f472b6;
+            --gold-light: #fef08a;
+            --gold-foil: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --cover-gradient: linear-gradient(135deg, #064e3b 0%, #0d281e 40%, #831843 80%, #be185d 100%);
+            --paper-bg: #fcf9f2;
+            --ink-color: #1e293b;
         }
 
         * {
@@ -19,205 +23,585 @@
         }
 
         body {
-            background-color: var(--bg-color);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at center, #113829 0%, var(--forest-dark) 100%);
+            font-family: 'Georgia', serif;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
             overflow: hidden;
+            perspective: 1500px;
         }
 
-        /* Container holding the envelope and card */
-        .container {
-            position: relative;
-            width: 450px;
-            height: 300px;
-            cursor: pointer;
-            perspective: 1000px;
+        /* Forest Environment Backdrop */
+        .forest-background {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: 
+                radial-gradient(circle at 15% 25%, rgba(16, 185, 129, 0.25), transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(244, 114, 182, 0.25), transparent 45%);
         }
 
-        /* The Envelope Base */
-        .envelope {
+        /* Floating Fireflies */
+        .firefly {
             position: absolute;
-            width: 100%;
-            height: 100%;
-            background-color: var(--envelope-color);
-            border-radius: 0 0 10px 10px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-            z-index: 2;
-        }
-
-        /* Envelope Flap (The triangle top) */
-        .flap {
-            position: absolute;
-            top: 0;
-            width: 0;
-            height: 0;
-            border-left: 225px solid transparent;
-            border-right: 225px solid transparent;
-            border-top: 150px solid var(--secondary-color);
-            transform-origin: top;
-            transition: transform 0.4s ease, z-index 0.2s;
-            z-index: 4;
-        }
-
-        /* Inside pockets of the envelope for realism */
-        .envelope::before {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 0;
-            border-left: 225px solid #f9ecee;
-            border-right: 225px solid transparent;
-            border-bottom: 150px solid #f9ecee;
-            border-radius: 0 0 0 10px;
-            z-index: 3;
-        }
-
-        .envelope::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: 0;
-            height: 0;
-            border-left: transparent;
-            border-right: 225px solid #f9ecee;
-            border-bottom: 150px solid #f9ecee;
-            border-radius: 0 0 10px 0;
-            z-index: 3;
-        }
-
-        /* "Click Me" Heart Badge */
-        .heart-badge {
-            position: absolute;
-            top: 135px;
-            left: calc(50% - 20px);
-            width: 40px;
-            height: 40px;
-            background-color: var(--primary-color);
-            transform: rotate(45deg);
-            z-index: 5;
-            transition: transform 0.3s, opacity 0.3s;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-        }
-        .heart-badge::before, .heart-badge::after {
-            content: '';
-            position: absolute;
-            width: 40px;
-            height: 40px;
-            background-color: var(--primary-color);
+            width: 4px;
+            height: 4px;
+            background: var(--gold-light);
             border-radius: 50%;
+            box-shadow: 0 0 10px var(--gold-light), 0 0 20px var(--emerald-glow);
+            animation: floatFirefly 6s infinite ease-in-out alternate;
         }
-        .heart-badge::before { top: -20px; left: 0; }
-        .heart-badge::after { left: -20px; top: 0; }
 
-        /* The Flat Message Box inside */
-        .letter-card {
+        @keyframes floatFirefly {
+            0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0.3; }
+            100% { transform: translateY(-40px) translateX(25px) scale(1.4); opacity: 0.9; }
+        }
+
+        /* Canvas Overlay for Butterflies & Confetti */
+        #effectsCanvas {
             position: absolute;
-            top: 10px;
-            left: 25px;
-            width: 400px;
-            height: 280px;
-            background-color: #fff;
+            inset: 0;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* DIARY BOOK CONTAINER */
+        .book-container {
+            position: relative;
+            width: 420px;
+            height: 570px;
+            transform-style: preserve-3d;
+            transform: rotateX(12deg) rotateY(-10deg);
+            transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 40px rgba(244, 114, 182, 0.2);
             border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .book-container.open {
+            transform: rotateX(0deg) rotateY(0deg) translateX(0px);
+        }
+
+        /* DIARY COVER (Green & Pink Radiant Gradient) */
+        .book-cover {
+            position: absolute;
+            inset: 0;
+            background: var(--cover-gradient);
+            border-radius: 4px 12px 12px 4px;
+            border: 3px solid #b38728;
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            transition: transform 1.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            cursor: pointer;
+            box-shadow: 10px 10px 30px rgba(0,0,0,0.6);
+        }
+
+        .cover-frame {
+            position: absolute;
+            inset: 15px;
+            border: 2px solid transparent;
+            border-image: var(--gold-foil) 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             padding: 20px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+        }
+
+        .cover-title {
+            font-size: 2rem;
+            background: var(--gold-foil);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: capitalize;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .cover-subtitle {
+            font-size: 0.85rem;
+            color: #fbcfe8;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .click-hint {
+            position: absolute;
+            bottom: 25px;
+            font-size: 0.75rem;
+            color: var(--gold-light);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            animation: pulseHint 1.8s infinite alternate;
+        }
+
+        @keyframes pulseHint {
+            0% { opacity: 0.4; transform: scale(0.96); }
+            100% { opacity: 1; transform: scale(1.04); }
+        }
+
+        .book-container.open .book-cover {
+            transform: rotateY(-180deg);
+            pointer-events: none;
+        }
+
+        /* BOOK PAGES CONTAINER */
+        .book-pages {
+            position: absolute;
+            inset: 0;
+            background: var(--paper-bg);
+            border-radius: 4px 12px 12px 4px;
+            box-shadow: inset 20px 0 30px rgba(0,0,0,0.12);
+            padding: 25px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 2px solid #e2d8c3;
+            overflow: hidden;
+        }
+
+        /* Forest Aesthetic Paper Background Details */
+        .paper-watermark {
+            position: absolute;
+            inset: 0;
+            opacity: 0.04;
+            background-image: radial-gradient(#064e3b 2px, transparent 2px);
+            background-size: 16px 16px;
+            pointer-events: none;
+        }
+
+        .forest-border {
+            position: absolute;
+            inset: 10px;
+            border: 1px dashed rgba(13, 40, 30, 0.25);
+            border-radius: 8px;
+            pointer-events: none;
+        }
+
+        .corner-leaf {
+            position: absolute;
+            font-size: 1.3rem;
+            opacity: 0.7;
+        }
+        .top-left { top: 4px; left: 6px; }
+        .top-right { top: 4px; right: 6px; }
+        .bottom-left { bottom: 4px; left: 6px; }
+        .bottom-right { bottom: 4px; right: 6px; }
+
+        /* Floating Animated Butterflies on Pages */
+        .floating-butterfly {
+            position: absolute;
+            font-size: 1.5rem;
+            pointer-events: none;
+            z-index: 10;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+            animation: butterflyFlutter 3s infinite ease-in-out alternate;
+        }
+
+        @keyframes butterflyFlutter {
+            0% { transform: translateY(0px) rotate(0deg) scale(1); }
+            50% { transform: translateY(-8px) rotate(5deg) scale(1.1); }
+            100% { transform: translateY(-15px) rotate(-5deg) scale(1); }
+        }
+
+        /* INDIVIDUAL PAGE CONTENT */
+        .page {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            z-index: 2;
+            animation: fadeInPage 0.5s ease-in-out;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header {
+            text-align: center;
+            border-bottom: 1px solid rgba(13, 40, 30, 0.2);
+            padding-bottom: 6px;
+        }
+
+        .page-header h2 {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #0d281e;
+        }
+
+        .page-body {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: #2c3e50;
+            text-align: center;
+            margin: auto 0;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            z-index: 1;
-            border: 1px solid #f0f0f0;
+            gap: 12px;
         }
 
-        /* Photo Frame */
-        .photo-container {
-            width: 120px;
-            height: 120px;
-            border-radius: 12px; /* Smooth rounded corners for a flat box look */
-            overflow: hidden;
-            border: 3px solid var(--secondary-color);
-            margin-bottom: 5px;
+        /* POLAROID PHOTO SCRAPBOOK STYLING */
+        .polaroid-frame {
+            background: #fff;
+            padding: 8px 8px 18px 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 1px solid #eaeaea;
+            transform: rotate(-2deg);
+            position: relative;
+            width: 220px;
         }
 
-        .photo-container img {
+        .polaroid-frame img {
             width: 100%;
-            height: 100%;
+            height: 140px;
             object-fit: cover;
+            border-radius: 2px;
         }
 
-        /* Text Message Styling */
-        .message {
-            text-align: center;
-            color: #555;
-            font-size: 0.95rem;
-            line-height: 1.5;
+        .polaroid-tape {
+            position: absolute;
+            top: -10px;
+            left: 35%;
+            width: 60px;
+            height: 20px;
+            background: rgba(244, 114, 182, 0.35);
+            transform: rotate(-3deg);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
         }
 
-        .message h2 {
-            color: var(--primary-color);
-            font-size: 1.4rem;
-            margin-bottom: 8px;
+        .memory-list {
+            list-style: none;
+            text-align: left;
+            width: 100%;
+            padding: 0 10px;
         }
 
-        /* ANIMATION STATES (When Open) */
-        .container.open .flap {
-            transform: rotateX(180deg);
-            z-index: 1; /* drops behind so card can slide up */
+        .memory-list li {
+            margin-bottom: 10px;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1e293b;
         }
 
-        .container.open .heart-badge {
-            transform: scale(0) rotate(45deg);
-            opacity: 0;
+        /* PAGE NAVIGATION BUTTONS */
+        .page-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(13, 40, 30, 0.2);
+            padding-top: 8px;
+            z-index: 5;
         }
 
-        .container.open .letter-card {
-            /* Slides the card straight up out of the box */
-            transform: translateY(-160px);
-            z-index: 4; 
-            height: 350px; /* Expands slightly when open for more text space */
+        .nav-btn {
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #0d281e;
+            cursor: pointer;
+            transition: color 0.2s, transform 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-btn:hover {
+            color: var(--pink-accent);
+            transform: scale(1.05);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.2;
+            cursor: default;
+            transform: none;
+        }
+
+        .page-number {
+            font-size: 0.8rem;
+            color: #64748b;
         }
     </style>
 </head>
 <body>
 
-    <div class="container" id="envelopeContainer">
-        <!-- The Top Flap -->
-        <div class="flap"></div>
-        
-        <!-- The Heart Lock -->
-        <div class="heart-badge"></div>
-        
-        <!-- The Envelope Box itself -->
-        <div class="envelope"></div>
-        
-        <!-- The Flat Card inside -->
-        <div class="letter-card">
-            
-            <!-- PHOTO PLACEHOLDER: Replace 'couple.jpg' with your photo file name or web link later -->
-            <div class="photo-container">
-                <img src="couple.jpg" alt="Our Picture" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=500&auto=format&fit=crop&q=60'">
+    <div class="forest-background">
+        <div class="firefly" style="top: 20%; left: 15%; animation-delay: 0s;"></div>
+        <div class="firefly" style="top: 70%; left: 25%; animation-delay: 1.5s;"></div>
+        <div class="firefly" style="top: 30%; left: 80%; animation-delay: 3s;"></div>
+        <div class="firefly" style="top: 80%; left: 75%; animation-delay: 4.5s;"></div>
+    </div>
+
+    <canvas id="effectsCanvas"></canvas>
+
+    <!-- Interactive Diary Book Container -->
+    <div class="book-container" id="diaryBook">
+
+        <!-- FRONT COVER -->
+        <div class="book-cover" id="cover">
+            <div class="cover-frame">
+                <div style="font-size: 2.2rem; margin-bottom: 10px;">📜</div>
+                <h1 class="cover-title">The Love That I Deserve</h1>
+                <p class="cover-subtitle">A Private Diary for Kokoy</p>
             </div>
-            
-            <div class="message">
-                <h2>Happy Monthsary, My Love!</h2>
-                <p>Thank you so much for staying by my side, through everything. Having you in my life makes every single day brighter. I'm so grateful for your love, your patience, and every memory we make together.</p>
-            </div>
+            <div class="click-hint">✦ Tap to Open ✦</div>
         </div>
+
+        <!-- DIARY INSIDE PAGES -->
+        <div class="book-pages">
+            <div class="paper-watermark"></div>
+            
+            <div class="forest-border">
+                <span class="corner-leaf top-left">🌿</span>
+                <span class="corner-leaf top-right">🌸</span>
+                <span class="corner-leaf bottom-left">🌸</span>
+                <span class="corner-leaf bottom-right">🌿</span>
+            </div>
+
+            <!-- Floating Butterflies inside the Pages -->
+            <div class="floating-butterfly" style="top: 20px; right: 25px; animation-delay: 0s;">🦋</div>
+            <div class="floating-butterfly" style="bottom: 50px; left: 20px; animation-delay: 1.2s; font-size: 1.2rem;">🦋</div>
+
+            <!-- PAGE 1: Core Message & Couple Selfie -->
+            <div class="page active" id="page-1">
+                <div class="page-header">
+                    <h2>Chapter I • To My Kokoy</h2>
+                </div>
+                <div class="page-body">
+                    <div class="polaroid-frame">
+                        <div class="polaroid-tape"></div>
+                        <img src="Messenger_creation_1D95F981-CB2D-4F5D-AC27-926145839606.jpg" alt="Us Together">
+                    </div>
+                    <p>
+                        Thank you so much for staying by my side, bisag maldita ko usahay. Unta di naka mag minaldito. I'm so grateful for your love, your patience, and every memory we make together. Your always my langlang. iloveyousomuch mwa
+                    </p>
+                </div>
+                <div class="page-footer">
+                    <button class="nav-btn" disabled>← Prev</button>
+                    <span class="page-number">Page 1 of 4</span>
+                    <button class="nav-btn" onclick="changePage(1)">Next →</button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: Memories Together & Playground Photo -->
+            <div class="page" id="page-2">
+                <div class="page-header">
+                    <h2>Chapter II • Our Memories</h2>
+                </div>
+                <div class="page-body">
+                    <div class="polaroid-frame" style="transform: rotate(2deg);">
+                        <div class="polaroid-tape" style="background: rgba(16, 185, 129, 0.35);"></div>
+                        <img src="MyImage-1782180793-01.jpg" alt="Swings Memory">
+                    </div>
+                    <ul class="memory-list">
+                        <li><span>🌲</span> Every quiet walk & long conversation we share.</li>
+                        <li><span>☕</span> Our simple dates that turn into my favorite hours.</li>
+                        <li><span>✨</span> Laughing together until our stomachs hurt.</li>
+                    </ul>
+                </div>
+                <div class="page-footer">
+                    <button class="nav-btn" onclick="changePage(-1)">← Prev</button>
+                    <span class="page-number">Page 2 of 4</span>
+                    <button class="nav-btn" onclick="changePage(1)">Next →</button>
+                </div>
+            </div>
+
+            <!-- PAGE 3: What I Love About You -->
+            <div class="page" id="page-3">
+                <div class="page-header">
+                    <h2>Chapter III • Why I Love You</h2>
+                </div>
+                <div class="page-body">
+                    <div style="font-size: 2.5rem; margin-bottom: 5px;">💖</div>
+                    <p style="font-style: italic; color: #475569; padding: 0 10px;">
+                        "I love how gentle your heart is when I need understanding, how your smile instantly softens my bad days, and how warm it feels to know I have you as my safe space."
+                    </p>
+                </div>
+                <div class="page-footer">
+                    <button class="nav-btn" onclick="changePage(-1)">← Prev</button>
+                    <span class="page-number">Page 3 of 4</span>
+                    <button class="nav-btn" onclick="changePage(1)">Next →</button>
+                </div>
+            </div>
+
+            <!-- PAGE 4: Future Promises -->
+            <div class="page" id="page-4">
+                <div class="page-header">
+                    <h2>Chapter IV • Our Forever</h2>
+                </div>
+                <div class="page-body">
+                    <div style="font-size: 2.5rem; margin-bottom: 5px;">🌿</div>
+                    <p style="padding: 0 10px;">
+                        No matter where life leads us, I promise to choose you, support your dreams, and cherish every single chapter we write together.
+                    </p>
+                    <div style="margin-top: 15px; font-weight: bold; color: #10b981;">
+                        Always & Forever, Your Langlang ✨
+                    </div>
+                </div>
+                <div class="page-footer">
+                    <button class="nav-btn" onclick="changePage(-1)">← Prev</button>
+                    <span class="page-number">Page 4 of 4</span>
+                    <button class="nav-btn" disabled>Next →</button>
+                </div>
+            </div>
+
+        </div>
+
     </div>
 
     <script>
-        const envelope = document.getElementById('envelopeContainer');
-        
-        // Toggle open/close classes when clicked
-        envelope.addEventListener('click', () => {
-            envelope.classList.toggle('open');
+        const book = document.getElementById('diaryBook');
+        const cover = document.getElementById('cover');
+        const canvas = document.getElementById('effectsCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let currentPage = 1;
+        const totalPages = 4;
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
         });
+
+        // Effect Particles
+        let particles = [];
+        let butterflies = [];
+        const confettiColors = ['#10b981', '#34d399', '#f472b6', '#fbcfe8', '#fef08a'];
+
+        function createConfetti() {
+            for (let i = 0; i < 70; i++) {
+                particles.push({
+                    x: width / 2,
+                    y: height / 2,
+                    vx: (Math.random() - 0.5) * 16,
+                    vy: (Math.random() - 0.7) * 16,
+                    size: Math.random() * 7 + 4,
+                    color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+                    rotation: Math.random() * 360,
+                    rSpeed: (Math.random() - 0.5) * 10,
+                    opacity: 1
+                });
+            }
+        }
+
+        function createButterflies() {
+            for (let i = 0; i < 12; i++) {
+                butterflies.push({
+                    x: width / 2 + (Math.random() - 0.5) * 40,
+                    y: height / 2 + (Math.random() - 0.5) * 40,
+                    vx: (Math.random() - 0.5) * 5,
+                    vy: -Math.random() * 4 - 2,
+                    size: Math.random() * 12 + 10,
+                    wingAngle: 0,
+                    wingSpeed: Math.random() * 0.2 + 0.15,
+                    color: Math.random() > 0.5 ? '#10b981' : '#f472b6',
+                    opacity: 1
+                });
+            }
+        }
+
+        function animateEffects() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Confetti
+            for (let i = particles.length - 1; i >= 0; i--) {
+                let p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.2;
+                p.opacity -= 0.008;
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(p.opacity, 0);
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                ctx.restore();
+
+                if (p.opacity <= 0) particles.splice(i, 1);
+            }
+
+            // Canvas Butterflies
+            for (let i = butterflies.length - 1; i >= 0; i--) {
+                let b = butterflies[i];
+                b.x += b.vx + Math.sin(b.y * 0.05);
+                b.y += b.vy;
+                b.wingAngle += b.wingSpeed;
+                b.opacity -= 0.005;
+
+                let wingScale = Math.abs(Math.sin(b.wingAngle));
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(b.opacity, 0);
+                ctx.translate(b.x, b.y);
+                ctx.fillStyle = b.color;
+                ctx.shadowColor = b.color;
+                ctx.shadowBlur = 10;
+
+                ctx.beginPath();
+                ctx.ellipse(-b.size / 2 * wingScale, 0, b.size * wingScale, b.size / 1.5, Math.PI / 4, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.ellipse(b.size / 2 * wingScale, 0, b.size * wingScale, b.size / 1.5, -Math.PI / 4, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+
+                if (b.opacity <= 0) butterflies.splice(i, 1);
+            }
+
+            requestAnimationFrame(animateEffects);
+        }
+
+        animateEffects();
+
+        // Open Book Event
+        cover.addEventListener('click', () => {
+            if (!book.classList.contains('open')) {
+                book.classList.add('open');
+                setTimeout(() => {
+                    createConfetti();
+                    createButterflies();
+                }, 300);
+            }
+        });
+
+        // Page Navigation Function
+        function changePage(direction) {
+            const nextP = currentPage + direction;
+            if (nextP >= 1 && nextP <= totalPages) {
+                document.getElementById(`page-${currentPage}`).classList.remove('active');
+                currentPage = nextP;
+                document.getElementById(`page-${currentPage}`).classList.add('active');
+            }
+        }
     </script>
 
 </body>
